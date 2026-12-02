@@ -62,3 +62,29 @@ public/private split from 2020-2022 to 2025-2026; he4 asks the same within the o
 format, and he3 repeats it prospectively. Either outcome is informative: a rise would be the first
 field evidence that agent-era selection on public boards hurts the holdout; a tight null would be field
 support for the compression account.
+
+## Addendum, 2026-12-02 (still before any he1, he2 or he4 result)
+
+A new search on 2026-12-02 (web search; arXiv abstract pages) found three more papers. None of them
+compares public-to-private overfitting between eras, so the gap stated above still stands. One of them
+is now the closest field work, and he1, he2 and he4 will be read against it:
+
+- Burtch, "The Hitchhiker's Guide to Monoculture: AI Homogenizes Syntax, Not (Necessarily) Semantics",
+  arXiv 2607.13077 (v1 Jul 2026, v3 29 Sep 2026). Uses Meta Kaggle submissions from 2019 to mid-2026.
+  After AI coding assistants spread, code within a contest became more alike in surface syntax (TF-IDF)
+  but not in approach (code embeddings). In its SI (Fig. S7, Table S5), contests whose submissions are
+  more homogeneous show larger collective drops from the public to the private leaderboard. This is
+  **cross-sectional** (homogeneity versus drop across contests). It does not test whether the drop
+  itself changed between the pre-ChatGPT and agent eras, adjust for noise, or follow one fixed format,
+  which are what he1, he2 and he4 do. If he1/he2 find a rise, homogeneity is one possible mechanism to
+  test next. If they find a null, the two results can both hold, since Burtch finds no change in
+  approach-level homogeneity after AI arrived.
+- Yao, "Stranded Credentials: Keeping Online Reputation Systems Informative in the AI Era", arXiv
+  2608.17111 (Aug 2026). Uses Meta Kaggle 2010-2026 (snapshot of 29 Jul 2026) with pre-AI and AI-era
+  cohorts and finds that fresh medals kept most of their predictive value through the AI transition.
+  It is about how well credentials predict performance, not about public-leaderboard overfitting.
+- Kooklan, "Frame geometry, fascicle extrapolation and leaderboard overfitting in muscle ultrasound",
+  arXiv 2611.33539 (24 Nov 2026). In one challenge (103 public and 206 private frames), 9 of 20
+  late-stage corrections kept the sign of their effect on the private split, i.e. tuning on about
+  100 public frames did not carry over. It is a single competition with no era comparison, but it
+  shows the mechanism the he1 metric O is designed to pick up.
