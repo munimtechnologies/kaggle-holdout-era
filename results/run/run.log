@@ -1,0 +1,11 @@
+2026-12-02T14:18:27Z start commit=a6bf3208297c3ab86194e1024596bde44a894b96
+2026-12-02T14:18:50Z he1 unittest rc=0
+2026-12-02T14:18:50Z he1 prereg_public rc=0
+2026-12-02T14:20:08Z he1 analysis rc=0
+2026-12-02T14:20:09Z he2 unittest rc=0
+2026-12-02T14:20:09Z he2 fetch_frozen rc=0
+2026-12-02T14:20:10Z he2 prereg_public rc=0
+2026-12-02T14:24:19Z he2 analysis rc=0
+2026-12-02T14:24:21Z he4 unittest rc=0
+2026-12-02T14:25:02Z he4 analysis rc=0
+2026-12-02T14:25:02Z end: OK

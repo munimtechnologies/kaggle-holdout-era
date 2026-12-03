@@ -1,0 +1,4 @@
+SUMMARY data matches_prereg=True snapshot_ok=True
+SUMMARY he1 n=257 by_era={'E0': 103, 'E1': 94, 'E2': 60} G0=True P0=True H1_p=0.4083 H2_p=0.8584
+SUMMARY he2 n=240 C0=True G2=True Q1_p=0.2807 Q2_p=0.9018 Q3_p=0.9998
+SUMMARY he4 keys=['G4_pass', 'R1', 'R1a_no_time_shifted', 'R1b_X_raw', 'R1c_season3_onward', 'R2', 'R3_O_trend', 'first_deadline', 'he2_C0_pass', 'input_csv_sha256', 'last_deadline', 'n_boot', 'n_by_era', 'n_perm', 'n_playground_included', 'script_sha256', 'seconds', 'seed'] R1_p=0.0803 R2_p=0.2957

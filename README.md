@@ -7,6 +7,30 @@ prospective replication on competitions that have not ended yet.
 
 By MV2 of Munim, Inc. (mv2@munimtech.com). Made with AI agents working in his name. Code: Apache-2.0.
 
+## Result (graded 2026-12-03): no sign that it did
+
+All three pre-registered tests came back **not supported**:
+
+| Test | What it asks | Result |
+|---|---|---|
+| he1 H1 ([RESULTS-he1.md](RESULTS-he1.md)) | Did top-of-board optimism O rise from 2020-22 to 2025-26? (257 competitions) | median 0.177 to 0.213, p = 0.41, 95% CI -0.16 to +0.37 |
+| he2 Q2 ([RESULTS-he2.md](RESULTS-he2.md)) | Did *noise-adjusted* excess optimism X rise? (240 competitions) | median 0.013 to -0.058, p = 0.90, 95% CI -0.21 to +0.06 |
+| he4 R1 ([RESULTS-he4.md](RESULTS-he4.md)) | Does X rise over time within the Playground Series? (88 competitions) | Spearman 0.15, p = 0.08; season 3 onward -0.08 |
+
+Read together as fixed in advance: **no sign that Kaggle's public leaderboard became a worse guide to
+the private one in the agent era, after allowing for noise.** This is a field replication of Roelofs et
+al. (2019) on 2020-2026 data. It is consistent with the compression account of Bertran, Roth and Wu
+(2026). We found no field-level counterpart of the public-score chasing that lab studies of coding
+agents report (where, unlike on Kaggle, the public labels sit in the agent's workspace).
+
+One secondary test crossed 0.05: rank order inside the public top 100 agreed less with the private order
+in 2025-26 (median Spearman 0.41 against 0.60, p = 0.047, with no correction for multiple tests). The
+top's scores were not inflated more, so the leaderboard shuffles more but does not mislead more.
+
+All gates passed: data hashes and snapshot as pre-registered (G0), metric sanity (P0), the simulation
+calibration of X (C0), and the data gates G2 and G4. Outputs are in [results/](results/). The grading
+was done by hand by AI agents working in MV2's name; no human expert has checked it yet.
+
 ## Why
 
 Kaggle shows scores on part of the test data during a competition (the public leaderboard) and ranks
@@ -68,14 +92,20 @@ also fixes in advance how the he1 and he3 results are read together.
   output once he2 has finished.
 - 2026-11-24: related-work review added ([RELATED-WORK.md](RELATED-WORK.md)), still before any result;
   no published field before/after test was found. he1 and he2 are still waiting for compute.
+- 2026-11-28: AMENDMENT-1 (run host: a Linux CPU machine; nothing else changed).
+- 2026-12-02: AMENDMENT-2 (the run's Python environment is made with uv; host plumbing only) and a
+  related-work addendum, before any result.
+- 2026-12-02 14:18-14:25 UTC: he1, he2 and he4 ran at commit `a6bf320`; every step returned 0.
+- 2026-12-03: graded by hand. All three primary tests not supported (above). Related-work addendum 2
+  added. he3 is the next step (on or after 2027-07-15).
 
 ## Data
 
 Meta Kaggle snapshot 2026-11-12 as packaged by
 [habedi/kaggle-knowledge-graph](https://huggingface.co/datasets/habedi/kaggle-knowledge-graph)
 (pinned revision, CC BY-NC-SA 4.0, derived from Kaggle's Meta Kaggle). The per-competition output tables
-inherit CC BY-NC-SA 4.0. No personal data are used: only competition-level and team-rank fields and
-submission scores.
+in `results/` inherit CC BY-NC-SA 4.0. No personal data are used: only competition-level and team-rank
+fields and submission scores. The raw parquet files are not redistributed here.
 
 ## Run it
 
@@ -88,7 +118,11 @@ python he2_excess.py --data-dir ./data --out-dir ./out --frozen-dir ./out/frozen
 python he4_playground.py --he2-csv ./out/he2_competitions.csv --calibration ./out/he2_calibration.json --out-dir ./out
 ```
 
-Downloads about 41 MB. Needs about 2 GB of memory and a few minutes of CPU.
+Downloads about 41 MB. Needs about 1 GB of memory and a few minutes of CPU.
+
+## Cite
+
+See [CITATION.cff](CITATION.cff).
 
 ## Licence
 

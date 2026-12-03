@@ -1,0 +1,15 @@
+test_clamp_high (test_he2_excess.TestExcess.test_clamp_high) ... ok
+test_clamp_low (test_he2_excess.TestExcess.test_clamp_low) ... ok
+test_exclusions (test_he2_excess.TestExcess.test_exclusions) ... ok
+test_lower_is_better (test_he2_excess.TestExcess.test_lower_is_better) ... ok
+test_straight_line_gives_zero_excess (test_he2_excess.TestExcess.test_straight_line_gives_zero_excess) ... ok
+test_top_excess (test_he2_excess.TestExcess.test_top_excess) ... ok
+test_calibrate_runs (test_he2_excess.TestStats.test_calibrate_runs) ... ok
+test_quantile (test_he2_excess.TestStats.test_quantile) ... ok
+test_sign_test (test_he2_excess.TestStats.test_sign_test) ... ok
+test_sim_leaderboard_shape (test_he2_excess.TestStats.test_sim_leaderboard_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.036s
+
+OK

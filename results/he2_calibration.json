@@ -1,0 +1,86 @@
+{
+ "f_public": 0.3,
+ "n_teams": 2000,
+ "reps": 400,
+ "seed": 20261118,
+ "settings": {
+  "normal_null_s0.1": {
+   "name": "normal_null_s0.1",
+   "skill": "normal",
+   "sigma1": 0.1,
+   "m_top": 1,
+   "m_rest": 1,
+   "gate": true,
+   "n": 400,
+   "median_O": 0.02481150848438452,
+   "median_X": -0.0052908284090573895
+  },
+  "normal_null_s0.3": {
+   "name": "normal_null_s0.3",
+   "skill": "normal",
+   "sigma1": 0.3,
+   "m_top": 1,
+   "m_rest": 1,
+   "gate": true,
+   "n": 400,
+   "median_O": 0.2017775899413641,
+   "median_X": -0.004581745804984388
+  },
+  "normal_null_s0.6": {
+   "name": "normal_null_s0.6",
+   "skill": "normal",
+   "sigma1": 0.6,
+   "m_top": 1,
+   "m_rest": 1,
+   "gate": true,
+   "n": 400,
+   "median_O": 0.5769052666668197,
+   "median_X": 0.010613241349396339
+  },
+  "skewed_null_s0.3": {
+   "name": "skewed_null_s0.3",
+   "skill": "skewed",
+   "sigma1": 0.3,
+   "m_top": 1,
+   "m_rest": 1,
+   "gate": false,
+   "n": 400,
+   "median_O": 1.3594853710796682,
+   "median_X": 1.1817304202429666
+  },
+  "normal_adapt_all10_s0.3": {
+   "name": "normal_adapt_all10_s0.3",
+   "skill": "normal",
+   "sigma1": 0.3,
+   "m_top": 10,
+   "m_rest": 10,
+   "gate": false,
+   "n": 400,
+   "median_O": 0.07574032461031113,
+   "median_X": 0.0006980242626627195
+  },
+  "normal_adapt_top30_rest3_s0.3": {
+   "name": "normal_adapt_top30_rest3_s0.3",
+   "skill": "normal",
+   "sigma1": 0.3,
+   "m_top": 30,
+   "m_rest": 3,
+   "gate": false,
+   "n": 400,
+   "median_O": 0.46394274629270016,
+   "median_X": 0.3241847129907812
+  },
+  "skewed_adapt_top30_rest3_s0.3": {
+   "name": "skewed_adapt_top30_rest3_s0.3",
+   "skill": "skewed",
+   "sigma1": 0.3,
+   "m_top": 30,
+   "m_rest": 3,
+   "gate": false,
+   "n": 400,
+   "median_O": 1.435161165065447,
+   "median_X": 1.2855228780127885
+  }
+ },
+ "C0_pass": true
+}

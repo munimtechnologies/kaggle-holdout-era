@@ -88,3 +88,29 @@ is now the closest field work, and he1, he2 and he4 will be read against it:
   late-stage corrections kept the sign of their effect on the private split, i.e. tuning on about
   100 public frames did not carry over. It is a single competition with no era comparison, but it
   shows the mechanism the he1 metric O is designed to pick up.
+
+## Addendum 2, 2026-12-03 (after the he1, he2 and he4 results)
+
+Searched again on 2026-12-03, after grading, with seven web searches: Kaggle public/private overfitting
+in the AI-agent era; adaptive overfitting and the LLM era on Meta Kaggle; the public-private gap before
+and after ChatGPT; replications of Roelofs et al.; Playground Series shake-up trends; and noise-adjusted
+(winner's-curse) leaderboard measures. We still found no published before/after-era test, no
+noise-adjusted measure and no fixed-format trend test. One concurrent, independent project is new to
+this file:
+
+- `iamalif/re-test-leaderboard-overfitting` (GitHub), described by search-engine snippets as "a
+  pre-registered re-test of Roelofs et al. ... on Kaggle competitions that ended after the original
+  sample". Per the same snippets, its analysis plan was archived on 16 Nov 2026, it used Meta Kaggle
+  CSVs downloaded on 15 Nov 2026, it had a 14-page paper draft (v0.17, 17 Nov 2026) and its target venue
+  is TMLR. On 2026-12-03 the repository returned HTTP 404 to us, and we found no preprint, so we could
+  not read its methods or results. As described, it re-tests Roelofs et al.'s question on later
+  competitions. Our he1 pre-registration was written a day later (17 Nov 2026), independently of it, and
+  differs in what it asks: an era comparison (before ChatGPT against the agent era), a noise-adjusted
+  metric with a simulation gate (he2), the fixed-format Playground trend (he4) and a prospective arm
+  (he3). If its results appear, both should be read side by side. Two independent pre-registered
+  re-tests of the same baseline are a strength, not a conflict.
+
+The results (RESULTS-he1.md, RESULTS-he2.md, RESULTS-he4.md) agree with Roelofs et al. and with the
+compression account of Bertran, Roth and Wu. They show no field-level counterpart of the lab result of
+Chen et al. They do not contradict Burtch's cross-sectional link between homogeneity and public-to-private
+drops, which compares contests with each other rather than eras.

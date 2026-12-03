@@ -1,0 +1,23 @@
+test_exclusions (test_holdout_era.TestCompMetrics.test_exclusions) ... ok
+test_k_grows (test_holdout_era.TestCompMetrics.test_k_grows) ... ok
+test_max (test_holdout_era.TestCompMetrics.test_max) ... ok
+test_min (test_holdout_era.TestCompMetrics.test_min) ... ok
+test_no_selection_effect (test_holdout_era.TestCompMetrics.test_no_selection_effect) ... ok
+test_retention (test_holdout_era.TestCompMetrics.test_retention) ... ok
+test_era (test_holdout_era.TestHelpers.test_era) ... ok
+test_kernel_and_timeshift (test_holdout_era.TestHelpers.test_kernel_and_timeshift) ... ok
+test_parse_date (test_holdout_era.TestHelpers.test_parse_date) ... ok
+test_pick_public_best (test_holdout_era.TestHelpers.test_pick_public_best) ... ok
+test_pick_public_best_tie (test_holdout_era.TestHelpers.test_pick_public_best_tie) ... ok
+test_quantile_median (test_holdout_era.TestHelpers.test_quantile_median) ... ok
+test_spearman (test_holdout_era.TestHelpers.test_spearman) ... ok
+test_boot_ci (test_holdout_era.TestStats.test_boot_ci) ... ok
+test_manifest_sha (test_holdout_era.TestStats.test_manifest_sha) ... ok
+test_perm_clear_difference (test_holdout_era.TestStats.test_perm_clear_difference) ... ok
+test_perm_null (test_holdout_era.TestStats.test_perm_null) ... ok
+test_perm_stratified (test_holdout_era.TestStats.test_perm_stratified) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.386s
+
+OK

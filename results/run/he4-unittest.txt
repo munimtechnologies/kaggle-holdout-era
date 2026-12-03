@@ -1,0 +1,85 @@
+test_flat_series_not_supported (test_he4_playground.TestAnalyse.test_flat_series_not_supported) ... ok
+test_gate_blocks_support (test_he4_playground.TestAnalyse.test_gate_blocks_support) ... ok
+test_main_writes_results (test_he4_playground.TestAnalyse.test_main_writes_results) ... ok
+test_rising_series (test_he4_playground.TestAnalyse.test_rising_series) ... ok
+test_playground_filter (test_he4_playground.TestParsing.test_playground_filter) ... ok
+test_to_float_and_date (test_he4_playground.TestParsing.test_to_float_and_date) ... ok
+test_spearman (test_he4_playground.TestStats.test_spearman) ... ok
+test_trend_directions (test_he4_playground.TestStats.test_trend_directions) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.872s
+
+OK
+{
+ "script_sha256": "c419b34779cc45a9cad9a8d0e24e0387e2f1645245bc5be115ec1270259049bc",
+ "input_csv_sha256": "c48ad79dfe57caea67eb7444eebcc4b4cd61de8dfb9f6e50f601d92971d92fb0",
+ "seed": 20261118,
+ "n_perm": 99,
+ "n_boot": 20,
+ "he2_C0_pass": true,
+ "n_playground_included": 30,
+ "n_by_era": {
+  "E0": 10,
+  "E1": 10,
+  "E2": 10
+ },
+ "first_deadline": "2021-01-28",
+ "last_deadline": "2025-10-28",
+ "G4_pass": true,
+ "R1": {
+  "n": 30,
+  "spearman": 1.0,
+  "p_one_sided": 0.01,
+  "supported": true
+ },
+ "R1a_no_time_shifted": {
+  "n": 30,
+  "spearman": 1.0,
+  "p_one_sided": 0.01
+ },
+ "R1b_X_raw": {
+  "n": 30,
+  "spearman": 1.0,
+  "p_one_sided": 0.01
+ },
+ "R1c_season3_onward": {
+  "n": 20,
+  "spearman": 1.0,
+  "p_one_sided": 0.01
+ },
+ "R2": {
+  "median_X_E0": 0.0055,
+  "median_X_E2": 1.0055,
+  "diff_E2_minus_E0": 1.0,
+  "p_one_sided": 0.01,
+  "boot95": [
+   0.9957374999999999,
+   1.0017874999999998
+  ],
+  "supported": true
+ },
+ "R3_O_trend": {
+  "n": 30,
+  "spearman": 1.0,
+  "p_one_sided": 0.01
+ },
+ "exploratory_by_year": {
+  "2021": {
+   "n": 10,
+   "median_X": 0.0055,
+   "median_O": 0.10550000000000001
+  },
+  "2023": {
+   "n": 10,
+   "median_X": 0.5055000000000001,
+   "median_O": 0.6054999999999999
+  },
+  "2025": {
+   "n": 10,
+   "median_X": 1.0055,
+   "median_O": 1.1055000000000001
+  }
+ },
+ "seconds": 0.2
+}

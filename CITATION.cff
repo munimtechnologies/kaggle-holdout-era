@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these results or this code, please cite it as below."
+title: "kaggle-holdout-era: a pre-registered test of whether Kaggle's public leaderboard became a worse guide to the private one in the AI-agent era"
+abstract: >-
+  Pre-registered tests on Meta Kaggle (snapshot 2026-11-12) comparing competitions that ended in
+  2020-2022 with those that ended in 2025-2026: top-of-leaderboard optimism (he1, 257 competitions),
+  a noise-adjusted excess-optimism metric calibrated on simulated leaderboards (he2, 240 competitions),
+  and a trend test within Kaggle's Playground Series (he4, 88 competitions). All three primary tests
+  were not supported: no sign that the public leaderboard became a worse guide to the private one in
+  the agent era, after allowing for noise. A prospective replication (he3) is pre-registered for
+  competitions ending 2026-11-06 to 2027-06-30. Made with AI agents working in MV2's name.
+authors:
+  - name: "MV2, Munim, Inc."
+    email: mv2@munimtech.com
+repository-code: "https://github.com/munimtechnologies/kaggle-holdout-era"
+license: Apache-2.0
+version: 0.2.0
+date-released: 2026-12-03
+keywords:
+  - Kaggle
+  - adaptive overfitting
+  - holdout reuse
+  - leaderboard
+  - pre-registration
+  - AI coding agents
+  - replication
+  - Meta Kaggle
