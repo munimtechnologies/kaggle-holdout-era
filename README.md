@@ -82,6 +82,24 @@ per-competition table and nothing else.
 not yet revealed when it was written. It runs on a Meta Kaggle snapshot dated on or after 2027-07-15. It
 also fixes in advance how the he1 and he3 results are read together.
 
+## Crowding at the top (he5, pre-registered 2026-12-15; no result yet)
+
+The one thing that moved in he1 was rank agreement inside the public top 100. One explanation is that
+the top 100 now sit closer together compared with the noise of the public/private split, so the same
+noise reorders them more: a board that is more saturated, not more overfit.
+[PREREGISTRATION-he5.md](PREREGISTRATION-he5.md) defines a crowding index **G** (the spread of public
+scores inside the top 100, divided by the spread of public-minus-private differences among mid-table
+teams), checks it on simulated leaderboards inside the job (gate C5), and fixes two uses of it:
+
+- a **prospective, confirmatory** arm on he3's sample (deadlines 2026-11-06 to 2027-06-30, run on or
+  after 2027-07-15): does the drop in rank agreement replicate, did crowding rise, and does crowding
+  account for the drop;
+- a **retrospective, exploratory** arm on the 2020-2026 data, where the drop was first seen, so it can
+  describe but never confirm.
+
+Code: [he5_crowding.py](he5_crowding.py), which reuses the he1 data code from commit `15dfd9a`
+unchanged. Prior work: [RELATED-WORK-he5.md](RELATED-WORK-he5.md).
+
 ## Status
 
 - 2026-11-17: he1 pre-registered; analysis queued. No results yet.
@@ -98,6 +116,8 @@ also fixes in advance how the he1 and he3 results are read together.
 - 2026-12-02 14:18-14:25 UTC: he1, he2 and he4 ran at commit `a6bf320`; every step returned 0.
 - 2026-12-03: graded by hand. All three primary tests not supported (above). Related-work addendum 2
   added. he3 is the next step (on or after 2027-07-15).
+- 2026-12-15: he5 (crowding at the top of the board) pre-registered, before its index was computed on
+  any real competition. Its retrospective arm is queued; its prospective arm runs with he3.
 
 ## Data
 
@@ -111,11 +131,12 @@ fields and submission scores. The raw parquet files are not redistributed here.
 
 ```
 pip install -r requirements.txt
-python -m unittest -v test_holdout_era test_he2_excess test_he4_playground
+python -m unittest -v test_holdout_era test_he2_excess test_he4_playground test_he5_crowding
 python holdout_era.py --data-dir ./data --out-dir ./out
 python fetch_frozen.py ./out/frozen
 python he2_excess.py --data-dir ./data --out-dir ./out --frozen-dir ./out/frozen
 python he4_playground.py --he2-csv ./out/he2_competitions.csv --calibration ./out/he2_calibration.json --out-dir ./out
+python he5_crowding.py --data-dir ./data --out-dir ./out --frozen-dir ./out/frozen --arm retro --late E2
 ```
 
 Downloads about 41 MB. Needs about 1 GB of memory and a few minutes of CPU.
