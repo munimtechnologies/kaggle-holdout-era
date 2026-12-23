@@ -1,0 +1,13 @@
+{
+ "commit": "15dfd9adeaee03f0fd920a9ac70d96ed9255f5ff",
+ "files": {
+  "holdout_era.py": {
+   "bytes": 21977,
+   "sha256": "4cac57187147a76ef5e4432ed0b7f817786db6b4d70378a9c94042447fd76cbb"
+  },
+  "wait_public.py": {
+   "bytes": 1742,
+   "sha256": "bbdd53907a991a460d88e7045d3a07c51ce1b40f80d40f7d9787e404ca0feed0"
+  }
+ }
+}

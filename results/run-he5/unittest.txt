@@ -1,0 +1,24 @@
+test_crowding_account (test_he5_crowding.TestAnalyse.test_crowding_account) ... ok
+test_gates_block_support (test_he5_crowding.TestAnalyse.test_gates_block_support) ... ok
+test_missing_late_era (test_he5_crowding.TestAnalyse.test_missing_late_era) ... ok
+test_basic (test_he5_crowding.TestCrowding.test_basic) ... ok
+test_clip (test_he5_crowding.TestCrowding.test_clip) ... ok
+test_exclusions (test_he5_crowding.TestCrowding.test_exclusions) ... ok
+test_lower_is_better (test_he5_crowding.TestCrowding.test_lower_is_better) ... ok
+test_rho100 (test_he5_crowding.TestCrowding.test_rho100) ... ok
+test_mixed (test_he5_crowding.TestRegression.test_mixed) ... ok
+test_ols (test_he5_crowding.TestRegression.test_ols) ... ok
+test_perm_and_boot (test_he5_crowding.TestRegression.test_perm_and_boot) ... ok
+test_pure_crowding_is_fully_explained (test_he5_crowding.TestRegression.test_pure_crowding_is_fully_explained) ... ok
+test_too_few (test_he5_crowding.TestRegression.test_too_few) ... ok
+test_top_specific_is_not_explained (test_he5_crowding.TestRegression.test_top_specific_is_not_explained) ... ok
+test_calibrate_small (test_he5_crowding.TestSimulation.test_calibrate_small) ... ok
+test_shape (test_he5_crowding.TestSimulation.test_shape) ... ok
+test_perm_median (test_he5_crowding.TestStats.test_perm_median) ... ok
+test_quantile (test_he5_crowding.TestStats.test_quantile) ... ok
+test_spearman_perm (test_he5_crowding.TestStats.test_spearman_perm) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 16.306s
+
+OK

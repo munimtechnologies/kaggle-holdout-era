@@ -7,20 +7,27 @@ abstract: >-
   a noise-adjusted excess-optimism metric calibrated on simulated leaderboards (he2, 240 competitions),
   and a trend test within Kaggle's Playground Series (he4, 88 competitions). All three primary tests
   were not supported: no sign that the public leaderboard became a worse guide to the private one in
-  the agent era, after allowing for noise. A prospective replication (he3) is pre-registered for
-  competitions ending 2026-11-06 to 2027-06-30. Made with AI agents working in MV2's name.
+  the agent era, after allowing for noise. he5 adds a crowding index (spread of the public top 100
+  over mid-table split noise). Its exploratory arm (233 competitions) passed all gates; the index
+  tracks top-100 rank agreement (Spearman 0.78, supported), but crowding did not measurably rise
+  (p = 0.077) and did not meet the bar for explaining the fall in top-100 rank agreement (explained
+  share 0.49). A dated amendment adds a tied-board sensitivity check (S-ties) for the confirmatory arm.
+  Prospective arms (he3, he5 arm P) are pre-registered for competitions ending 2026-11-06 to
+  2027-06-30. Made with AI agents working in MV2's name.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
 repository-code: "https://github.com/munimtechnologies/kaggle-holdout-era"
 license: Apache-2.0
-version: 0.2.0
-date-released: 2026-12-03
+version: 0.3.0
+date-released: 2026-12-23
 keywords:
   - Kaggle
   - adaptive overfitting
   - holdout reuse
   - leaderboard
+  - leaderboard crowding
+  - benchmark saturation
   - pre-registration
   - AI coding agents
   - replication

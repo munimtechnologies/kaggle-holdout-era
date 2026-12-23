@@ -1,0 +1,7 @@
+SUMMARY data matches_prereg=True snapshot_ok=True frozen_ok=True prereg_public=True prereg_match=True
+SUMMARY gates C5=True (a=True b=True c=True spearman=0.9338) R0=True R0b=True G5=True
+SUMMARY sim explained_share pure=0.799 top_specific=-1.3229
+SUMMARY n analysis=233 by_era={'E0': 95, 'E1': 87, 'E2': 51} crowd_exclusions={'zero_width': 20, 'zero_noise': 4} clipped=0.1674
+SUMMARY K1 rho100 0.6404 -> 0.4612 p=0.0999 | K2 g 0.2742 -> -0.2776 p=0.0773
+SUMMARY K3 all eras rho=0.7786 p=0.0001 | K4 raw=-0.0989 adj=-0.0505 share=0.4893 p_lower=0.1156 share95=[-1.1727667735906706, 2.3528458215625916]
+SUMMARY secondary logC p=0.1752 logNrel p=0.8765 field p=0.0001 seconds=1022.1
