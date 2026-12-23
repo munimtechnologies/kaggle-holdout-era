@@ -9,6 +9,10 @@ Crowding index G of one competition: the spread of public scores inside the publ
 (public ranks 25-50%, same percentiles). Low G = the top 100 sit close together compared with the noise
 of the public/private split.
 
+AMENDMENT-3-he5-tied-boards.md (dated 2026-12-21) adds one sensitivity check, S-ties (s_ties_table and
+s_ties_block below). It is reported only, never the basis of a claim, and changes no primary output: the
+results file gains one key, "S_ties", and nothing else in it or in the per-competition CSV changes.
+
 MV2 of Munim, Inc. (made with AI agents working in his name). Code: Apache-2.0.
 Usage: python he5_crowding.py --data-dir /data --out-dir /out --frozen-dir /out/frozen --arm retro --late E2
 """
@@ -43,6 +47,8 @@ CAL_REPS = 60
 CAL_TWO_ERA = 150
 CAL_ERA_SIGMA_MULT = 2.0
 CAL_TOP_NOISE_MULT = 3.0
+# Amendment 3 (S-ties): a tied public top goes to the lower clip, a flat noise band to the upper clip
+S_TIES_G = {"zero_width": G_CLIP[0], "zero_noise": G_CLIP[1]}
 
 
 # ----------------------------------------------------------------- small pure helpers (tested)
@@ -447,6 +453,47 @@ def analyse(table, early="E0", late="E2", n_perm=N_PERM, n_boot=N_BOOT, seed=SEE
     return res
 
 
+# ----------------------------------------------------------------- Amendment 3: S-ties (reported only, tested)
+def s_ties_table(table):
+    """AMENDMENT-3-he5-tied-boards.md. A copy of the table in which a tied public top (zero_width, N > 0)
+    gets G = 0.05 and a flat noise band (zero_noise, W > 0) gets G = 20, with g = ln G. Rows where both
+    W and N are 0, few_top rows and rows that already have g are copied unchanged. The input table and its
+    rows are never modified. Changed rows carry "s_ties" = the old crowd_excluded reason."""
+    out = []
+    for r in table:
+        r2 = dict(r)
+        k = r.get("crowd_excluded")
+        if r.get("g") is None and k in S_TIES_G:
+            other = r.get("N") if k == "zero_width" else r.get("W")
+            if finite(other) and other > 0:
+                r2["G"] = S_TIES_G[k]
+                r2["g"] = math.log(S_TIES_G[k])
+                r2["s_ties"] = k
+        out.append(r2)
+    return out
+
+
+def s_ties_block(table, early="E0", late="E2", n_perm=N_PERM, n_boot=N_BOOT, seed=SEED):
+    """K2 and K4 re-run on the S-ties set exactly as in analyse (same row filters, order, seeds and counts).
+    Reported beside the primary K2 and K4, never the basis of a claim: no 'supported' flags are set."""
+    t2 = s_ties_table(table)
+    a = [r for r in t2 if r.get("excluded") is None and r.get("rho100") is not None and r.get("g") is not None]
+    re_ = [r for r in a if r.get("era") == early]
+    rl_ = [r for r in a if r.get("era") == late]
+    added = {}
+    for r in a:
+        if r.get("s_ties"):
+            d = added.setdefault(r["s_ties"], {})
+            d[r.get("era")] = d.get(r.get("era"), 0) + 1
+    res = {"rule": "AMENDMENT-3-he5-tied-boards.md", "reported_only": True, "early": early, "late": late,
+           "n_analysis": len(a), "n_early": len(re_), "n_late": len(rl_), "added_by_era": added}
+    if len(re_) >= 2 and len(rl_) >= 2:
+        kb = k_block(re_, rl_, n_perm, n_boot, seed)
+        res["K2"] = kb["K2"]
+        res["K4"] = kb["K4"]
+    return res
+
+
 # ----------------------------------------------------------------- data (frozen he1 code)
 def load_tables(he, data_dir):
     """Same assembly as holdout_era.run (frozen), kept per team instead of summarised."""
@@ -544,6 +591,7 @@ def run(data_dir, out_dir, frozen_dir, arm="retro", late="E2", he_module="holdou
                                         "n_none_mismatch": sum(1 for x, y in both if (x is None) != (y is None))}
     res["R0b_pass"] = bool(diffs) and max(diffs) < 1e-12 and res["R0b_rho100_same_as_frozen"]["n_none_mismatch"] == 0
     res.update(analyse(table, "E0", late, n_perm, n_boot, SEED, cal["C5_pass"], late_from))
+    res["S_ties"] = s_ties_block(table, "E0", late, n_perm, n_boot, SEED)  # Amendment 3, reported only
     if arm == "retro":
         got = res["rho100_medians_all_included"]
         r0 = all(got.get(e) is not None and abs(got[e] - v) < 1e-9 for e, v in HE1_RHO100_MEDIANS.items())

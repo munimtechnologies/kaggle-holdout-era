@@ -1,4 +1,5 @@
 """Tests for he5_crowding.py (stdlib only). MV2 of Munim, Inc. (made with AI agents). Apache-2.0."""
+import copy
 import math
 import random
 import unittest
@@ -30,6 +31,24 @@ def crowded_table(n_early=16, n_late=13):
     t = [row("E0", 1.0 + 0.01 * i, 0.5 + 0.1 * (1.0 + 0.01 * i)) for i in range(n_early)]
     t += [row("E2", -1.0 + 0.01 * i, 0.5 + 0.1 * (-1.0 + 0.01 * i), year=2025, deadline="2025-06-01")
           for i in range(n_late)]
+    return t
+
+
+def tie(era, kind, rho, w, nz, excluded=None, year=2025, deadline="2025-06-01"):
+    """A row whose index is undefined: kind is 'zero_width', 'zero_noise' or 'few_top'."""
+    return {"excluded": excluded, "era": era, "year": year, "deadline": deadline, "n": 1000, "rho100": rho,
+            "W": w, "N": nz, "G": None, "g": None, "C": None, "Nrel": None, "crowd_excluded": kind}
+
+
+def tied_table():
+    """crowded_table plus: two tied tops in E2, one flat noise band in E0 (W > 0), one board with both
+    W = 0 and N = 0 in E2, and one tied top that he1's rules already exclude."""
+    t = crowded_table()
+    t.append(tie("E2", "zero_width", 0.1, 0.0, 2.0))
+    t.append(tie("E0", "zero_noise", 0.9, 1.0, 0.0, year=2021, deadline="2021-07-01"))
+    t.append(tie("E2", "zero_width", 0.2, 0.0, 3.0, deadline="2025-08-01"))
+    t.append(tie("E2", "zero_noise", 0.3, 0.0, 0.0, deadline="2025-09-01"))
+    t.append(tie("E2", "zero_width", 0.4, 0.0, 1.0, excluded="few_teams", deadline="2025-10-01"))
     return t
 
 
@@ -218,6 +237,58 @@ class TestAnalyse(unittest.TestCase):
         self.assertFalse(res["G5_pass"])
         self.assertNotIn("K1", res)
         self.assertIn("K3_all_eras", res)
+
+
+class TestSTies(unittest.TestCase):
+    """AMENDMENT-3-he5-tied-boards.md: tied top -> G 0.05, flat noise band -> G 20, reported only."""
+
+    def test_table_rules(self):
+        base = row("E0", 0.5, 0.7)
+        t = [base, tie("E2", "zero_width", 0.1, 0.0, 2.0), tie("E0", "zero_noise", 0.9, 1.5, 0.0),
+             tie("E2", "zero_noise", 0.3, 0.0, 0.0), tie("E2", "few_top", 0.3, None, None)]
+        before = copy.deepcopy(t)
+        out = h5.s_ties_table(t)
+        self.assertEqual(t, before)
+        self.assertEqual(len(out), 5)
+        self.assertEqual(out[0], base)
+        self.assertIsNot(out[1], t[1])
+        self.assertEqual(out[1]["G"], 0.05)
+        self.assertAlmostEqual(out[1]["g"], math.log(0.05), places=12)
+        self.assertEqual(out[1]["s_ties"], "zero_width")
+        self.assertEqual(out[2]["G"], 20.0)
+        self.assertAlmostEqual(out[2]["g"], math.log(20.0), places=12)
+        self.assertEqual(out[2]["s_ties"], "zero_noise")
+        self.assertIsNone(out[3]["g"])
+        self.assertNotIn("s_ties", out[3])
+        self.assertIsNone(out[4]["g"])
+        self.assertNotIn("s_ties", out[4])
+
+    def test_block(self):
+        s = h5.s_ties_block(tied_table(), "E0", "E2", n_perm=200, n_boot=50, seed=1)
+        self.assertTrue(s["reported_only"])
+        self.assertEqual((s["n_analysis"], s["n_early"], s["n_late"]), (32, 17, 15))
+        self.assertEqual(s["added_by_era"], {"zero_noise": {"E0": 1}, "zero_width": {"E2": 2}})
+        # E0: g 1.00..1.15 plus ln 20 -> 17 values, 9th is 1.08
+        self.assertAlmostEqual(s["K2"]["median_early"], 1.08, places=9)
+        # E2: two at ln 0.05, then -1.00..-0.88 -> 15 values, 8th is -0.95
+        self.assertAlmostEqual(s["K2"]["median_late"], -0.95, places=9)
+        self.assertNotIn("supported", s["K2"])
+        self.assertEqual((s["K4"]["n_early"], s["K4"]["n_late"]), (17, 15))
+        self.assertIn("p_one_sided_lower", s["K4"])
+        self.assertIn("explained_share_boot95", s["K4"])
+        self.assertNotIn("K1", s)
+
+    def test_primary_unchanged(self):
+        table = tied_table()
+        before = copy.deepcopy(table)
+        r1 = h5.analyse(table, "E0", "E2", n_perm=100, n_boot=20, seed=1)
+        h5.s_ties_block(table, "E0", "E2", n_perm=100, n_boot=20, seed=1)
+        r2 = h5.analyse(table, "E0", "E2", n_perm=100, n_boot=20, seed=1)
+        self.assertEqual(table, before)
+        self.assertEqual(r1, r2)
+        self.assertEqual((r1["n_with_rho100"], r1["n_analysis"]), (33, 29))
+        self.assertEqual(r1["crowd_exclusions"], {"zero_width": 2, "zero_noise": 2})
+        self.assertEqual(r1["n_analysis_by_era"], {"E0": 16, "E2": 13})
 
 
 if __name__ == "__main__":
